@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --app-bg: #070809;
+    --surface-1: #101114;
+    --surface-2: #16181d;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --lime: #a3e635;
+    --danger: #ef4444;
+    --border-soft: rgba(255, 255, 255, 0.08);
+  }
+
+  body {
+    @apply m-0 min-h-screen;
+    background: linear-gradient(180deg, #050607 0%, #0b0d11 100%);
+    color: var(--text-main);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  /* Keep number fields visually clean in dark UI */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-screen px-3 py-3 md:px-5 md:py-4;
+  }
+
+  .app-frame {
+    @apply w-full min-h-[calc(100vh-1.5rem)] rounded-2xl border p-4 md:min-h-[calc(100vh-2rem)] md:p-6;
+    background: linear-gradient(165deg, #070809 0%, #0f1115 55%, #0b0d10 100%);
+    border-color: var(--border-soft);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .topbar {
+    @apply flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-3 py-3 md:px-4;
+    background: rgba(22, 24, 29, 0.72);
+    border-color: var(--border-soft);
+    backdrop-filter: blur(14px);
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition;
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--border-soft);
+    color: #d1d5db;
+  }
+
+  .nav-link {
+    @apply inline-flex items-center rounded-full px-3 py-2 text-sm font-medium text-gray-300 transition;
+  }
+
+  .nav-link:hover {
+    @apply text-white;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .nav-link-active {
+    @apply text-white;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .pill:hover {
+    @apply border-lime-300 text-white;
+  }
+
+  .icon-button {
+    @apply flex h-10 w-10 items-center justify-center rounded-full border transition;
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--border-soft);
+    color: #d1d5db;
+  }
+
+  .icon-button:hover {
+    @apply border-lime-300 text-lime-300;
+  }
+
+  .panel {
+    @apply rounded-2xl border p-5;
+    background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+    border-color: var(--border-soft);
+  }
+
+  .stat-card {
+    @apply panel;
+    min-height: 150px;
+  }
+
+  .chart-card {
+    @apply panel;
+    min-height: 300px;
+  }
+
+  .left-rail {
+    @apply sticky top-6 flex h-fit flex-col gap-2 rounded-2xl border p-2;
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--border-soft);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold text-black transition disabled:cursor-not-allowed disabled:opacity-50;
+    background: linear-gradient(90deg, #b7f44a 0%, var(--lime) 100%);
+  }
+
+  .btn-primary:hover {
+    @apply brightness-95;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border px-5 py-2.5 text-sm font-medium text-gray-100 transition;
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--border-soft);
+  }
+
+  .btn-secondary:hover {
+    @apply border-lime-300;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium text-white transition;
+    background: var(--danger);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border px-4 py-2.5 text-sm text-gray-100 outline-none transition;
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--border-soft);
+  }
+
+  select.input-field {
+    @apply appearance-none pr-10;
+    background-image: linear-gradient(45deg, transparent 50%, #9ca3af 50%),
+      linear-gradient(135deg, #9ca3af 50%, transparent 50%);
+    background-position: calc(100% - 18px) calc(50% + 1px), calc(100% - 13px) calc(50% + 1px);
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+
+  select.input-field option {
+    background: #12151b;
+    color: #f3f4f6;
+  }
+
+  .input-field::placeholder {
+    color: #9ca3af;
+  }
+
+  .input-field:focus {
+    @apply border-lime-300;
+    box-shadow: 0 0 0 2px rgba(163, 230, 53, 0.18);
+  }
+
+  .card {
+    @apply panel;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wide;
+    border-color: transparent;
+  }
+
+  .badge-success {
+    background: rgba(163, 230, 53, 0.15);
+    color: #bef264;
+  }
+
+  .badge-warning {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+  }
+
+  .badge-info {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e5e7eb;
+  }
+
+  .text-muted {
+    color: var(--text-muted);
+  }
+
+  .github-calendar {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .contrib-cell {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    flex-shrink: 0;
+  }
+
+  .contrib-0 {
+    background: #334155;
+  }
+
+  .contrib-1 {
+    background: #4d6d2d;
+  }
+
+  .contrib-2 {
+    background: #6f9d35;
+  }
+
+  .contrib-3 {
+    background: #9dcc4e;
+    color: #0f172a;
+  }
+
+  .contrib-4 {
+    background: #bef264;
+    color: #0f172a;
+  }
+
+  .contrib-missed {
+    background: #fbbf24;
+    color: #111827;
+  }
+
+  .streak-bar {
+    width: 8px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #bef264 0%, #84cc16 100%);
+    opacity: 0.95;
+  }
+
+  .streak-graph-wrap {
+    position: relative;
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+    padding: 12px 12px 10px;
+  }
+
+  .streak-graph-grid {
+    position: absolute;
+    inset: 12px 12px 30px 12px;
+    background-image: linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    background-size: 100% 25%;
+    pointer-events: none;
+  }
+
+  .streak-line-svg {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    display: block;
+  }
+
+  .streak-axis {
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}

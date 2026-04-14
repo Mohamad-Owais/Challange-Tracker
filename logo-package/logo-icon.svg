@@ -1,0 +1,20 @@
+<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle for contrast -->
+  <circle cx="30" cy="30" r="28" fill="#0F172A"/>
+  
+  <!-- Outer ring -->
+  <circle cx="30" cy="30" r="18" stroke="#A3E635" stroke-width="3" fill="none"/>
+  
+  <!-- Middle ring -->
+  <circle cx="30" cy="30" r="12" stroke="#A3E635" stroke-width="2.5" fill="none" opacity="0.6"/>
+  
+  <!-- Inner ring -->
+  <circle cx="30" cy="30" r="6" stroke="#A3E635" stroke-width="2" fill="none" opacity="0.3"/>
+  
+  <!-- Center dot -->
+  <circle cx="30" cy="30" r="3" fill="#A3E635"/>
+  
+  <!-- Streak flame -->
+  <path d="M30 14 L33 21 L37 19 L34 26 L39 25 L33 33 L30 27 L27 33 L21 25 L26 26 L23 19 L27 21 Z" 
+        fill="#F59E0B" opacity="0.9"/>
+</svg>

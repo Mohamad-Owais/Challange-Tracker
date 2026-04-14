@@ -1,0 +1,27 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Logo Mark - Target with streak flame -->
+  <g id="logo-mark">
+    <!-- Outer ring -->
+    <circle cx="30" cy="30" r="18" stroke="#A3E635" stroke-width="2.5" fill="none"/>
+    
+    <!-- Middle ring -->
+    <circle cx="30" cy="30" r="12" stroke="#A3E635" stroke-width="2" fill="none" opacity="0.6"/>
+    
+    <!-- Center dot -->
+    <circle cx="30" cy="30" r="4" fill="#A3E635"/>
+    
+    <!-- Streak flame icon (stylized) -->
+    <path d="M30 15 L32 20 L35 18 L33 24 L37 23 L32 30 L30 25 L28 30 L23 23 L27 24 L25 18 L28 20 Z" 
+          fill="#F59E0B" opacity="0.8"/>
+  </g>
+  
+  <!-- Text -->
+  <g id="text">
+    <text x="55" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">
+      Challenge
+    </text>
+    <text x="55" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#A3E635">
+      Tracker
+    </text>
+  </g>
+</svg>
